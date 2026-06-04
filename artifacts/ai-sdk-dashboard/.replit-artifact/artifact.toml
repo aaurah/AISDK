@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AI SDK"
+version = "1.0.0"
+id = "artifacts/ai-sdk-dashboard"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25999
+
+[services.development]
+run = "pnpm --filter @workspace/ai-sdk-dashboard run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ai-sdk-dashboard", "run", "build" ]
+publicDir = "artifacts/ai-sdk-dashboard/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25999"
+BASE_PATH = "/"
