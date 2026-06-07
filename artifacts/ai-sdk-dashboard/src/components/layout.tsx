@@ -1,13 +1,15 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Bot, Code2, Database, LayoutDashboard, Menu, X } from "lucide-react";
+import { Bot, Code2, Database, LayoutDashboard, Menu, X, Download, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navItems = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
   { href: "/playground", label: "Playground", icon: Bot },
   { href: "/models", label: "Models", icon: Database },
+  { href: "/install", label: "Install", icon: Download },
   { href: "/docs", label: "Documentation", icon: Code2 },
+  { href: "/faq", label: "FAQ", icon: HelpCircle },
 ];
 
 function NavLinks({ location, onNavigate }: { location: string; onNavigate?: () => void }) {
